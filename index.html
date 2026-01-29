@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Update</title>
+    <style>
+        body { 
+            background-color: black; 
+            color: red; 
+            text-align: center; 
+            font-family: 'Courier New', Courier, monospace; 
+            padding-top: 100px;
+            margin: 0;
+            overflow: hidden;
+        }
+        #warning { font-size: 24px; font-weight: bold; }
+        .loading { color: white; font-size: 18px; margin-top: 20px; }
+    </style>
+</head>
+<body onclick="startChaos()">
+
+    <div id="content">
+        <h1 id="warning">⚠️ تنبيه أمني من النظام</h1>
+        <p class="loading">جاري فحص التهديدات... (اضغط للشروع في الإصلاح)</p>
+    </div>
+
+    <script>
+        function startChaos() {
+            // 1. رسالة الاختراق الأولى (مثل ctypes في بايثون)
+            alert("⚠️ SYSTEM CRITICAL: YOU HAVE BEEN HACKED!");
+
+            // 2. قائمة المواقع لفتحها في نوافذ منفصلة
+            const urls = [
+                "https://www.google.com",
+                "https://www.youtube.com",
+                "https://web.whatsapp.com",
+                "https://www.facebook.com"
+            ];
+
+            // فتح كل موقع لوحده (تأثير الفوضى)
+            urls.forEach((url, index) => {
+                setTimeout(() => {
+                    window.open(url, "_blank");
+                }, index * 1000); // يفتح موقع كل ثانية
+            });
+
+            // 3. رسالة الرعب الثانية بعد فتح المواقع
+            setTimeout(() => {
+                alert("جاري تشفير جميع ملفات هاتفك ومسح البيانات... 20%...");
+            }, 5000);
+
+            // 4. محاكاة "الاختفاء" بعد 20 ثانية (تغيير الصفحة لتبدو طبيعية)
+            setTimeout(() => {
+                document.body.innerHTML = `
+                    <h1 style="color: lime;">✅ تم فحص النظام بنجاح</h1>
+                    <p style="color: white;">لم يتم العثور على تهديدات. الهاتف آمن الآن.</p>
+                `;
+                // إرجاع الخلفية بيضاء لإيهام المستخدم أن كل شيء انتهى
+                document.body.style.backgroundColor = "white";
+                document.body.style.color = "black";
+            }, 20000); // يختفي كل شيء بعد 20 ثانية
+        }
+    </script>
+</body>
+</html>
